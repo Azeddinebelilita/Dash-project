@@ -1,0 +1,58 @@
+% !TeX program = lualatex
+\documentclass{ceri/sty/rapport}
+
+% Silence todonotes warning (class likely loads todonotes)
+\setlength{\marginparwidth}{2cm}
+
+% Needed for colored tables the class uses on the title page
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage{placeins}
+\usetikzlibrary{positioning,arrows}
+\pgfplotsset{compat=1.18}
+\specialization{M1 INFRASTRUCTURES CLOUD SYSTEMES\\ DISTRIBUES (SYRIUS)}
+\subcourse{architecture cloud (S-E06-3071)}
+\title{TP5 – Orchestrateur Kubernetes}
+
+% Prefer \and between authors
+\author{AZEDDINE BELILITA}
+
+% Remove or fill without leading \\ (example commented)
+% \advisor[Responsables]{Alice Dupont\par Bob Martin}
+
+\group{Groupe de travail :}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\begin{abstract}
+% Votre résumé ici.
+\end{abstract}
+
+\tableofcontents
+
+\section{Project Objectives}
+
+\begin{itemize}
+  \item Learn the fundamental concepts of Dynamic Adaptive Streaming over HTTP (DASH) 
+  \item Study the structure and role of the MPD (Media Presentation Description) manifest file
+  \item Set up and configure an HTTP server (Apache) in a Linux environment to serve DASH content.
+  \item Organize and validate the BigBuckBunny dataset on the server with multiple segment duration variants (1s, 6s, 15s) and verify that the MPD manifests and media files are correctly accessible via HTTP.
+  \item Implement a browser-based DASH client using dash.js that can load MPD manifests, parse the quality ladder, initialize Media Source Extensions (MSE), and play adaptive video streams.
+  \item Capture and analyze HTTP packet flows using Wireshark to validate the DASH request/response sequences between the client and server 
+  \item Explore adaptive bitrate streaming behavior by simulating varying network conditions and observing how the DASH client adjusts video quality based on available bandwidth.
+  \item Apply bandwidth throttling using traffic control tools (tc in Linux or a userland proxy).
+  \item Test and compare different ABR strategies (throughput-based vs. buffer-based BOLA) under identical network conditions 
+\end{itemize}
+\section{Project Implementation}
+\subsection{ Environment Setup and Server Installation}
+\begin{itemize}
+  \item \textbf{Choosing the Deployment Environment:}We selected WSL2 (Windows Subsystem for Linux version 2) as the deployment platform to host the DASH streaming server because it provides a full Linux kernel and near-native performance while running directly on Windows without the overhead of a traditional virtual machine.
+  \item \textbf{Network Architecture Overview :}The WSL2 instance is assigned a virtual network interface eth0 with IP address 172.30.40.217/20 (confirmed via ip -br addr show), which acts as the server-side endpoint for all HTTP requests.
+The Windows host can reach this IP directly (or via localhost forwarding on recent Windows builds), allowing the browser-based dash.js client to access the Apache web server running inside WSL without additional NAT or port-forwarding configuration.
+  \item \textbf{Installing Apache HTTP Server:} We installed the Apache HTTP server on WSL2 using the package manager with the command \texttt{sudo apt-get install apache2}. This setup allows us to serve DASH content over HTTP.
+ 
+  \item \textbf{Configuring MIME Types for DASH Content:} We created a new configuration file for the DASH application in the Apache sites-available directory and enabled it using the \texttt{a2ensite} command. This configuration includes setting the appropriate MIME types for DASH manifests and media segments.
+\end{itemize}
+\end{document}
